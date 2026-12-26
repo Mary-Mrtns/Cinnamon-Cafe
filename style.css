@@ -351,6 +351,10 @@ a:hover {
   color: var(--coffee-dark);
 }
 
+.btn:active {
+  transform: scale(0.97);
+}
+
 .hero-visual {
   display: flex;
   justify-content: center;
@@ -371,9 +375,23 @@ a:hover {
   50% { transform: translateY(-10px); }
 }
 
-/* ==================== Botões genéricos ==================== */
-.btn:active {
-  transform: scale(0.97);
+/* ==================== Ícones da biblioteca (Lucide) em badges ==================== */
+.icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-badge svg {
+  width: 22px;
+  height: 22px;
+  color: var(--coffee);
 }
 
 /* ==================== Guia de preparo ==================== */
@@ -411,30 +429,20 @@ a:hover {
   transform: translateY(-2px);
 }
 
+/* Foco acessível: remove contorno quadrado padrão, usa borda/sombra suave */
+.method-card:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(201, 168, 124, 0.18), var(--shadow-soft);
+  z-index: 2;
+}
+
 .method-card.is-active {
   border: 2px solid transparent;
   border-image: linear-gradient(90deg, var(--accent), var(--coffee-dark));
   border-image-slice: 1;
   box-shadow: var(--shadow);
   background: var(--surface-2);
-}
-
-.method-card.is-active::before {
-  opacity: 1;
-}
-
-.method-icon {
-  width: 44px;
-  height: 44px;
-  color: var(--coffee);
-  display: block;
-  transition: transform var(--transition), color var(--transition);
-}
-
-.method-card:hover .method-icon,
-.method-card.is-active .method-icon {
-  transform: scale(1.12);
-  color: var(--accent-hover);
 }
 
 .method-card h3 {
@@ -632,17 +640,17 @@ a:hover {
   appearance: textfield;
 }
 
+/* Input + sufixo "ml" lado a lado com Flexbox (sem position absolute) */
 .input-wrap {
-  position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
 }
 
 .unit {
-  position: absolute;
-  right: 14px;
   color: var(--text-muted);
   font-size: 1rem;
+  white-space: nowrap;
 }
 
 .quick-volumes {
@@ -727,11 +735,31 @@ a:hover {
   color: var(--coffee);
 }
 
+.result-value--small {
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
 .result-unit {
   font-size: 0.8rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.4px;
+}
+
+.intensity-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.intensity-indicator {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
 }
 
 .calc-hint {
@@ -757,6 +785,7 @@ a:hover {
   flex-direction: column;
   height: 100%;
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  overflow: hidden;
 }
 
 .recipe-card:hover {
@@ -765,28 +794,38 @@ a:hover {
   border-color: var(--accent);
 }
 
+/* Padding interno generoso — nada encosta nas bordas */
 .recipe-body {
-  padding: 24px 20px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
   flex: 1;
-  display: flex;
-  flex-direction: column;
+  height: 100%;
 }
 
 .recipe-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 4px;
+  gap: 14px;
 }
 
-.recipe-icon {
-  width: 30px;
-  height: 30px;
+.recipe-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recipe-icon-badge svg {
+  width: 18px;
+  height: 18px;
   color: var(--coffee);
-  display: block;
 }
 
 .recipe-tag {
@@ -799,6 +838,8 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 3px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
   margin-left: auto;
 }
 
@@ -806,23 +847,29 @@ a:hover {
   font-family: var(--font-serif);
   font-size: 1.3rem;
   color: var(--text);
-  margin-bottom: 6px;
+  margin: 0;
+  min-height: 2.4em;
 }
 
 .recipe-card p {
   font-size: 0.92rem;
   color: var(--text-muted);
-  margin-bottom: 14px;
+  margin: 0;
   flex: 1;
 }
 
-.ingredients {
-  margin-top: 8px;
-  padding-top: 12px;
+.recipe-divider {
+  border: none;
   border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+.ingredients {
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .ingredient {
@@ -839,6 +886,7 @@ a:hover {
   width: 18px;
   height: 18px;
   accent-color: var(--accent);
+  flex-shrink: 0;
 }
 
 .ingredient.done label {
@@ -847,10 +895,30 @@ a:hover {
 }
 
 .recipe-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.recipe-progress > span {
   font-size: 0.78rem;
   color: var(--text-muted);
-  margin-top: 4px;
-  text-align: right;
+  text-align: left;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.3s ease;
 }
 
 .recipe-actions {
@@ -864,7 +932,7 @@ a:hover {
   border: 1px solid var(--border);
   background: transparent;
   color: var(--coffee);
-  padding: 11px 16px;
+  padding: 12px 16px;
   border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 0.9rem;

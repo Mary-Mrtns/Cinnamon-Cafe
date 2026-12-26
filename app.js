@@ -1,58 +1,56 @@
 /* Café & Concha — interatividade */
 
 // ---------------------------------------------------------------------------
-// Dados dos métodos de preparo (ícones SVG em traço fino, sem emojis)
+// Ícones da biblioteca Lucide (nomes válidos, sem SVGs desenhados à mão)
 // ---------------------------------------------------------------------------
 const METHODS = [
   {
     id: "v60",
     name: "Coado V60",
+    icon: "droplets",
     ratio: 15,
-    grind: "Médio-fino (como açúcar)",
+    grind: "Média",
     temp: "92–96 °C",
     time: "2min30s – 3min30s",
     tip: "Despeje a água em movimentos circulares lentos, começando pelo centro. Evite molhar apenas as bordas do filtro de papel.",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 L 6 21 L 18 21 Z"/><path d="M12 10 L 12 21"/><path d="M9 14 L 15 14"/></svg>`,
   },
   {
     id: "french",
     name: "Prensa Francesa",
+    icon: "flask-conical",
     ratio: 15,
-    grind: "Grosso (como sal de pimenta)",
+    grind: "Grossa",
     temp: "93–96 °C",
     time: "4 minutos",
     tip: "Mexa gentilmente após adicionar a água, espere 4 minutos e desça o êmbolo devagar, sem forçar.",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6 H 17"/><rect x="7" y="8" width="10" height="12" rx="2"/><path d="M7 20 H 17"/><line x1="12" y1="6" x2="12" y2="20"/></svg>`,
   },
   {
     id: "espresso",
     name: "Espresso",
+    icon: "coffee",
     ratio: 2,
-    grind: "Muito fino (como sal refinado)",
+    grind: "Fina",
     temp: "90–94 °C",
     time: "25–30 segundos",
     tip: "Use cerca de 18 g de café para aproximadamente 36 ml de extração. Ajuste a moagem se o tempo ficar fora da faixa.",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 H 15"/><path d="M9 7 Q 12 3 15 7"/><path d="M9 7 L 11 19 Q 12 21 13 19 L 15 7 Z"/><ellipse cx="12" cy="8" rx="3" ry="1"/></svg>`,
   },
   {
     id: "coldbrew",
     name: "Cold Brew",
+    icon: "snowflake",
     ratio: 8,
-    grind: "Muito grosso",
+    grind: "Grossa",
     temp: "Temperatura ambiente ou gelada",
     time: "12–18 horas",
     tip: "Misture café moído e água fria, deixe na geladeira e coe com filtro de papel ou pano fino antes de servir.",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="8" height="14" rx="2"/><path d="M8 13 H 16"/><path d="M12 6 Q 10 4 12 2 M12 6 Q 14 4 12 2"/><path d="M12 18 Q 10 18 10 20 Q 10 22 12 22 Q 14 22 14 20 Q 14 18 12 18"/></svg>`,
   },
 ];
 
-// ---------------------------------------------------------------------------
-// Dados das receitas rápidas (ícones SVG em traço fino, sem emojis)
-// ---------------------------------------------------------------------------
 const RECIPES = [
   {
     id: "latte",
     name: "Latte Gelado",
+    icon: "milk",
     tag: "Gelado • 3 min",
     desc: "Espresso suave sobre gelo com leite gelado. Refrescante e delicado.",
     ingredients: ["1 dose de espresso (60 ml)", "120 ml de leite gelado", "Cubos de gelo", "Xarope de baunilha a gosto (opcional)"],
@@ -62,11 +60,11 @@ const RECIPES = [
       "Complete com leite gelado e mexa levemente.",
       "Adicione xarope de baunilha se quiser um toque doce.",
     ],
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 H 16 L 18 18 H 6 Z"/><path d="M8 18 H 16"/><path d="M12 6 L 12 18"/><path d="M10 8 Q 12 6 14 8"/></svg>`,
   },
   {
     id: "cappuccino",
     name: "Cappuccino Cremoso",
+    icon: "coffee",
     tag: "Quente • 5 min",
     desc: "Partes iguais de espresso, leite vaporizado e espuma densa. Um clássico reconfortante.",
     ingredients: ["1 dose de espresso (60 ml)", "60 ml de leite vaporizado", "60 ml de espuma de leite", "Pitada de cacau em pó ou canela"],
@@ -76,11 +74,11 @@ const RECIPES = [
       "Despeje o leite vaporizado sobre o espresso.",
       "Finalize com a espuma e polvilhe cacau ou canela por cima.",
     ],
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 H 15"/><path d="M9 6 Q 12 3 15 6"/><path d="M9 6 L 11 18 Q 12 20 13 18 L 15 6 Z"/><path d="M11 8 Q 12 7 13 9 M 10 11 Q 12 9 14 11"/></svg>`,
   },
   {
     id: "canela",
     name: "Café com Canela",
+    icon: "leaf",
     tag: "Quente • 4 min",
     desc: "Café coado aromatizado com canela em pau. Perfeito para tardes frias.",
     ingredients: ["1 xícara de café coado (150 ml)", "1 pau de canela", "Leite ou creme de leite (opcional)", "Açúcar ou mel a gosto (opcional)"],
@@ -90,7 +88,6 @@ const RECIPES = [
       "Misture a infusão de canela ao café.",
       "Adicione leite, creme ou adoçante se desejar e sirva quentinho.",
     ],
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 H 16"/><path d="M8 6 Q 12 2 16 6"/><path d="M8 6 L 10 18 Q 12 20 14 18 L 16 6 Z"/><path d="M11 8 L 13 14"/></svg>`,
   },
 ];
 
@@ -123,7 +120,9 @@ function renderMethods() {
     card.setAttribute("aria-label", `Ver detalhes do ${method.name}`);
     card.dataset.id = method.id;
     card.innerHTML = `
-      <div class="method-icon">${method.svg}</div>
+      <div class="icon-badge">
+        <svg data-lucide="${method.icon}" aria-hidden="true"></svg>
+      </div>
       <h3>${method.name}</h3>
       <p>Proporção 1:${method.ratio}</p>
     `;
@@ -136,6 +135,7 @@ function renderMethods() {
     });
     methodGrid.appendChild(card);
   });
+  lucide.createIcons();
 }
 
 function setActiveCard(id) {
@@ -150,7 +150,9 @@ function openDetail(method) {
 
   detailContent.innerHTML = `
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
-      <div class="method-icon">${method.svg}</div>
+      <div class="icon-badge">
+        <svg data-lucide="${method.icon}" aria-hidden="true"></svg>
+      </div>
       <h3>${method.name}</h3>
     </div>
     <div class="detail-meta">
@@ -165,6 +167,7 @@ function openDetail(method) {
 
   detailPanel.hidden = false;
   detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  lucide.createIcons();
 
   document.getElementById("btnUseCalc").addEventListener("click", () => {
     useInCalculator(method.id);
@@ -178,8 +181,9 @@ function closeDetailPanel() {
 
 function useInCalculator(methodId) {
   const select = document.getElementById("calcMethod");
+  const method = METHODS.find((m) => m.id === methodId);
   for (const option of select.options) {
-    if (option.dataset.name === METHODS.find((m) => m.id === methodId).name) {
+    if (option.dataset.name === method.name) {
       select.value = option.value;
       break;
     }
@@ -207,7 +211,13 @@ const calcResult = document.getElementById("calcResult");
 const calcWaterResult = document.getElementById("calcWaterResult");
 const calcRatioResult = document.getElementById("calcRatioResult");
 const calcGrindResult = document.getElementById("calcGrindResult");
+const intensityIndicator = document.getElementById("intensityIndicator");
 const quickBtns = document.querySelectorAll(".quick-btn");
+
+function formatRatio(value) {
+  if (Number.isInteger(value)) return value.toString();
+  return value.toFixed(2).replace(".", ",");
+}
 
 function calculate() {
   const method = METHODS.find((m) => m.ratio === Number(calcMethod.value));
@@ -219,6 +229,7 @@ function calculate() {
     calcWaterResult.textContent = "— ml";
     calcRatioResult.textContent = "—";
     calcGrindResult.textContent = "—";
+    intensityIndicator.hidden = true;
     return;
   }
 
@@ -227,17 +238,19 @@ function calculate() {
   const effectiveRatio = method.ratio * multiplier;
 
   const grams = water / effectiveRatio;
-  const ratioDisplay = `1:${effectiveRatio.toFixed(2)}`;
+  const ratioDisplay = `1:${formatRatio(effectiveRatio)}`;
 
   calcResult.textContent = grams.toFixed(1).replace(".", ",") + " g";
   calcWaterResult.textContent = water.toFixed(0).replace(".", ",") + " ml";
   calcRatioResult.textContent = ratioDisplay;
   calcGrindResult.textContent = method.grind;
+
+  // Deixa claro quando a intensidade alterou a proporção
+  intensityIndicator.hidden = intensity === "equilibrado";
 }
 
 function setWater(ml) {
   calcWater.value = ml;
-  // Atualiza estado dos botões rápidos
   quickBtns.forEach((btn) => {
     btn.setAttribute("aria-pressed", btn.dataset.ml === String(ml));
   });
@@ -282,34 +295,43 @@ function renderRecipes() {
     const card = document.createElement("article");
     card.className = "recipe-card slide-up";
     card.innerHTML = `
-      <div class="recipe-header">
-        <div class="recipe-icon">${recipe.svg}</div>
-        <h3 style="margin:0;">${recipe.name}</h3>
-        <span class="recipe-tag">${recipe.tag}</span>
+      <div class="recipe-body">
+        <div class="recipe-header">
+          <div class="recipe-icon-badge">
+            <svg data-lucide="${recipe.icon}" aria-hidden="true"></svg>
+          </div>
+          <h3 style="margin:0;">${recipe.name}</h3>
+          <span class="recipe-tag">${recipe.tag}</span>
+        </div>
+        <p>${recipe.desc}</p>
+        <hr class="recipe-divider">
+        <div class="ingredients" id="ings-${recipe.id}">
+          ${recipe.ingredients
+            .map(
+              (ing, i) =>
+                `<label class="ingredient"><input type="checkbox" data-idx="${i}"><span>${ing}</span></label>`
+            )
+            .join("")}
+        </div>
+        <div class="recipe-progress" id="progress-${recipe.id}">
+          <span>0 de ${recipe.ingredients.length} separados</span>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill-${recipe.id}" style="width: 0%"></div></div>
+        </div>
+        <div class="recipe-actions">
+          <button class="btn-steps" data-id="${recipe.id}" type="button">Ver modo de preparo</button>
+        </div>
+        <ul class="steps" id="steps-${recipe.id}">
+          ${recipe.steps.map((s) => `<li>${s}</li>`).join("")}
+        </ul>
+        <p class="recipe-note" id="note-${recipe.id}">Todos os ingredientes já separados!</p>
       </div>
-      <p>${recipe.desc}</p>
-      <div class="ingredients" id="ings-${recipe.id}">
-        ${recipe.ingredients
-          .map(
-            (ing, i) =>
-              `<label class="ingredient"><input type="checkbox" data-idx="${i}"><span>${ing}</span></label>`
-          )
-          .join("")}
-      </div>
-      <div class="recipe-progress" id="progress-${recipe.id}">0 de ${recipe.ingredients.length} separados</div>
-      <div class="recipe-actions">
-        <button class="btn-steps" data-id="${recipe.id}" type="button">Ver modo de preparo</button>
-      </div>
-      <ul class="steps" id="steps-${recipe.id}">
-        ${recipe.steps.map((s) => `<li>${s}</li>`).join("")}
-      </ul>
-      <p class="recipe-note" id="note-${recipe.id}">Todos os ingredientes já separados!</p>
     `;
 
     const toggle = card.querySelector(".btn-steps");
     const stepsEl = card.querySelector(`#steps-${recipe.id}`);
     const noteEl = card.querySelector(`#note-${recipe.id}`);
-    const progressEl = card.querySelector(`#progress-${recipe.id}`);
+    const progressEl = card.querySelector(`#progress-${recipe.id} > span`);
+    const progressFill = card.querySelector(`#progressFill-${recipe.id}`);
     const checkboxes = card.querySelectorAll(".ingredient input");
     const recipeId = recipe.id;
 
@@ -320,7 +342,9 @@ function renderRecipes() {
         if (saved[i]) cb.checked = true;
       });
     }
-    updateProgress(checkboxes, progressEl, noteEl);
+    updateProgress(checkboxes, progressEl, progressFill, noteEl);
+
+    lucide.createIcons();
 
     toggle.addEventListener("click", () => {
       const open = stepsEl.classList.toggle("open");
@@ -332,7 +356,7 @@ function renderRecipes() {
       cb.addEventListener("change", () => {
         const checked = Array.from(checkboxes).map((c) => c.checked);
         saveRecipeState(recipeId, checked);
-        updateProgress(checkboxes, progressEl, noteEl);
+        updateProgress(checkboxes, progressEl, progressFill, noteEl);
       });
     });
 
@@ -340,12 +364,14 @@ function renderRecipes() {
   });
 }
 
-function updateProgress(checkboxes, progressEl, noteEl) {
+function updateProgress(checkboxes, progressEl, progressFill, noteEl) {
   const total = checkboxes.length;
   const done = Array.from(checkboxes).filter((c) => c.checked).length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   progressEl.textContent = `${done} de ${total} separados`;
+  progressFill.style.width = `${pct}%`;
   noteEl.classList.toggle("show", done === total && total > 0);
-  checkboxes.forEach((cb, i) => {
+  checkboxes.forEach((cb) => {
     cb.closest(".ingredient").classList.toggle("done", cb.checked);
   });
 }
@@ -354,8 +380,6 @@ function updateProgress(checkboxes, progressEl, noteEl) {
 // Tema claro / escuro
 // ---------------------------------------------------------------------------
 const themeToggle = document.getElementById("themeToggle");
-const toggleIcon = document.getElementById("toggleIcon"); // mantido por compatibilidade, não usado mais
-const toggleText = document.getElementById("toggleText"); // mantido por compatibilidade, não usado mais
 
 const THEME_KEY = "cafe-concha-theme";
 
@@ -389,4 +413,5 @@ document.addEventListener("DOMContentLoaded", () => {
   renderMethods();
   renderRecipes();
   calculate();
+  lucide.createIcons();
 });
