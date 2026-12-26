@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café & Concha | Guia de café especial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Pular para o conteúdo</a>
+
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="logo-link" href="#inicio" aria-label="Página inicial">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-4l-2-2H5a2 2 0 00-2 2z"/>
+          <circle cx="12" cy="13" r="2"/>
+        </svg>
+        <span class="logo-text">Café &amp; Concha</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#metodos">Guia</a></li>
+        <li><a href="#calculadora">Calculadora</a></li>
+        <li><a href="#receitas">Receitas</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+        <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="site-header hero" id="inicio">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-badge">Guia artesanal de café especial</span>
+        <h1>O jeito aconchegante do café especial</h1>
+        <p class="hero-tagline">Explore métodos de preparo, calcule proporções e descubra receitas rápidas — com calma e sabor.</p>
+        <div class="hero-ctas">
+          <a href="#metodos" class="btn btn-primary">Explorar métodos</a>
+          <a href="#calculadora" class="btn btn-outline">Calcular proporção</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="hero-cup" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--coffee)"/>
+              <stop offset="100%" stop-color="var(--coffee-dark)"/>
+            </linearGradient>
+          </defs>
+          <!-- Vapor -->
+          <path d="M60 80 Q 55 50 65 30 M80 85 Q 78 52 88 30 M100 78 Q 102 48 112 28" stroke="var(--text-muted)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <!-- Xícara -->
+          <path d="M55 110 Q 45 110 45 125 L 45 150 Q 45 170 60 175 L 140 170 Q 155 170 155 150 L 155 125 Q 155 110 145 110 Z" fill="url(#cupGrad)" stroke="var(--coffee-dark)" stroke-width="3"/>
+          <!-- Borda interna -->
+          <path d="M58 115 Q 50 115 50 128 L 50 148 Q 50 165 60 169 L 140 164 Q 150 165 150 148 L 150 128 Q 150 115 142 115 Z" fill="none" stroke="var(--surface)" stroke-width="2.5" opacity="0.9"/>
+          <!-- Alça -->
+          <path d="M155 130 Q 168 130 175 142 Q 178 152 170 162" fill="none" stroke="var(--coffee-dark)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Café dentro -->
+          <ellipse cx="100" cy="124" rx="42" ry="6" fill="var(--coffee-dark)"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="metodos" aria-label="Guia de métodos de preparo">
+    <div class="container">
+      <div class="section-head">
+        <h2>Guia de Preparo</h2>
+        <p>Clique em um método para ver proporção, moagem, temperatura e tempo de preparo.</p>
+      </div>
+
+      <div class="method-grid" id="methodGrid"></div>
+
+      <div class="method-detail" id="methodDetail" hidden>
+        <button class="close-detail" id="closeDetail" aria-label="Fechar detalhes do método">Fechar</button>
+        <div class="detail-content" id="detailContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section calc-section" id="calculadora" aria-label="Calculadora de proporção">
+    <div class="container">
+      <div class="section-head">
+        <h2>Calculadora de Proporção</h2>
+        <p>Escolha o método, informe quantos ml de água quer fazer e descubra os gramas de café.</p>
+      </div>
+
+      <div class="calculator-card">
+        <div class="calc-controls">
+          <div class="calc-group">
+            <label class="calc-label" for="calcMethod">Método de preparo</label>
+            <select id="calcMethod" class="calc-select">
+              <option value="15" data-name="Coado V60">Coado V60 — 1:15</option>
+              <option value="15" data-name="Prensa Francesa">Prensa Francesa — 1:15</option>
+              <option value="2" data-name="Espresso">Espresso — 1:2</option>
+              <option value="8" data-name="Cold Brew">Cold Brew — 1:8</option>
+            </select>
+          </div>
+          <div class="calc-group">
+            <label class="calc-label" for="calcWater">Água (ml)</label>
+            <div class="input-wrap">
+              <input type="number" id="calcWater" class="calc-input" value="250" min="0" step="50">
+              <span class="unit">ml</span>
+            </div>
+            <div class="quick-volumes">
+              <button type="button" class="quick-btn" data-ml="150">150 ml</button>
+              <button type="button" class="quick-btn" data-ml="250" aria-pressed="true">250 ml</button>
+              <button type="button" class="quick-btn" data-ml="500">500 ml</button>
+              <button type="button" class="quick-btn" data-ml="1000">1 L</button>
+            </div>
+          </div>
+          <div class="calc-group">
+            <label class="calc-label" for="calcIntensity">Intensidade</label>
+            <select id="calcIntensity" class="calc-select">
+              <option value="suave">Suave</option>
+              <option value="equilibrado" selected>Equilibrado</option>
+              <option value="intenso">Intenso</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="calc-result-panel">
+          <div class="result-label">Resultado recomendado</div>
+          <div class="result-values">
+            <div class="result-item">
+              <span class="result-value" id="calcResult">— g</span>
+              <span class="result-unit">café</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="calcWaterResult">— ml</span>
+              <span class="result-unit">água</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="calcRatioResult">1:15</span>
+              <span class="result-unit">proporção</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="calcGrindResult">—</span>
+              <span class="result-unit">moagem</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="calc-hint" id="calcHint">Dica: ajuste ao seu gosto. Mais café = mais intenso; menos café = mais suave.</p>
+    </div>
+  </section>
+
+  <section class="section" id="receitas" aria-label="Receitas rápidas">
+    <div class="container">
+      <div class="section-head">
+        <h2>Receitas Rápidas</h2>
+        <p>Passos simples para fazer em casa e ingredientes para marcar já separados.</p>
+      </div>
+
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-4l-2-2H5a2 2 0 00-2 2z"/>
+          <circle cx="12" cy="13" r="2"/>
+        </svg>
+        <span>Café &amp; Concha</span>
+      </div>
+      <nav class="footer-links">
+        <a href="#inicio">Início</a>
+        <a href="#metodos">Guia</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#receitas">Receitas</a>
+        <a href="#inicio" class="scroll-top">Voltar ao topo ↑</a>
+      </nav>
+      <p class="footer-copy">Café &amp; Concha — feito com carinho para apreciadores de café especial.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
