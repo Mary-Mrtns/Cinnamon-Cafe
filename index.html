@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Café & Concha | Guia de café especial</title>
+  <title>Cinnamon Café | Guia de café especial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
           <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-4l-2-2H5a2 2 0 00-2 2z"/>
           <circle cx="12" cy="13" r="2"/>
         </svg>
-        <span class="logo-text">Café &amp; Concha</span>
+        <span class="logo-text">Cinnamon Café</span>
       </a>
       <ul class="nav-links">
         <li><a href="#metodos">Guia</a></li>
@@ -46,23 +46,25 @@
         </div>
       </div>
       <div class="hero-visual">
-        <svg class="hero-cup" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="var(--coffee)"/>
-              <stop offset="100%" stop-color="var(--coffee-dark)"/>
-            </linearGradient>
-          </defs>
-          <!-- Vapor -->
-          <path d="M60 80 Q 55 50 65 30 M80 85 Q 78 52 88 30 M100 78 Q 102 48 112 28" stroke="var(--text-muted)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
-          <!-- Xícara -->
-          <path d="M55 110 Q 45 110 45 125 L 45 150 Q 45 170 60 175 L 140 170 Q 155 170 155 150 L 155 125 Q 155 110 145 110 Z" fill="url(#cupGrad)" stroke="var(--coffee-dark)" stroke-width="3"/>
-          <!-- Borda interna -->
-          <path d="M58 115 Q 50 115 50 128 L 50 148 Q 50 165 60 169 L 140 164 Q 150 165 150 148 L 150 128 Q 150 115 142 115 Z" fill="none" stroke="var(--surface)" stroke-width="2.5" opacity="0.9"/>
-          <!-- Alça -->
-          <path d="M155 130 Q 168 130 175 142 Q 178 152 170 162" fill="none" stroke="var(--coffee-dark)" stroke-width="3" stroke-linecap="round"/>
-          <!-- Café dentro -->
-          <ellipse cx="100" cy="124" rx="42" ry="6" fill="var(--coffee-dark)"/>
+        <svg class="hero-cup" viewBox="0 0 172 140" role="img" aria-label="Ilustração de uma xícara de café quente">
+          <!-- Vapor centralizado e simétrico -->
+          <path class="cup-steam" d="M68 41 C65 34 71 28 68 20" fill="none" stroke="#B8A392" stroke-width="3.2" stroke-linecap="round"/>
+          <path class="cup-steam" d="M84 38 C81 30 87 24 84 16" fill="none" stroke="#B8A392" stroke-width="3.2" stroke-linecap="round"/>
+          <path class="cup-steam" d="M100 41 C97 34 103 28 100 20" fill="none" stroke="#B8A392" stroke-width="3.2" stroke-linecap="round"/>
+
+          <!-- Pires centralizado -->
+          <ellipse class="cup-saucer" cx="84" cy="112" rx="62" ry="12" fill="#EFE5D8" stroke="#E0D1BF" stroke-width="2"/>
+          <ellipse class="cup-shadow" cx="84" cy="112" rx="38" ry="4.5" fill="#DFD1BE" opacity="0.7"/>
+
+          <!-- Alça atrás do corpo: semicírculo perfeito e simétrico -->
+          <rect class="cup-handle" x="110" y="66" width="36" height="22" rx="11" ry="11" fill="none" stroke="#5B3A29" stroke-width="6.5"/>
+
+          <!-- Corpo da xícara simétrico em x = 84 -->
+          <path class="cup-body" d="M40 54 H128 V93 C128 104 110 112 84 112 C58 112 40 104 40 93 Z" fill="#5B3A29"/>
+
+          <!-- Borda superior e café -->
+          <ellipse class="cup-rim" cx="84" cy="54" rx="42.8" ry="7.5" fill="#EDE3D5" stroke="#5B3A29" stroke-width="2.4"/>
+          <ellipse class="cup-liquid" cx="84" cy="55" rx="37" ry="4.8" fill="#472B1C"/>
         </svg>
       </div>
     </div>
@@ -78,7 +80,6 @@
       <div class="method-grid" id="methodGrid"></div>
 
       <div class="method-detail" id="methodDetail" hidden>
-        <button class="close-detail" id="closeDetail" aria-label="Fechar detalhes do método">Fechar</button>
         <div class="detail-content" id="detailContent"></div>
       </div>
     </div>
@@ -172,7 +173,7 @@
           <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-4l-2-2H5a2 2 0 00-2 2z"/>
           <circle cx="12" cy="13" r="2"/>
         </svg>
-        <span>Café &amp; Concha</span>
+        <span>Cinnamon Café</span>
       </div>
       <nav class="footer-links">
         <a href="#inicio">Início</a>
@@ -181,7 +182,7 @@
         <a href="#receitas">Receitas</a>
         <a href="#inicio" class="scroll-top">Voltar ao topo ↑</a>
       </nav>
-      <p class="footer-copy">Café &amp; Concha — feito com carinho para apreciadores de café especial.</p>
+      <p class="footer-copy">Cinnamon Café — feito com carinho para apreciadores de café especial.</p>
     </div>
   </footer>
 

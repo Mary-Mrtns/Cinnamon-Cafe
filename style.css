@@ -1,4 +1,4 @@
-/* Café & Concha — editorial, delicado e sofisticado
+/* Cinnamon Café — editorial, delicado e sofisticado
    Paleta: fundo creme suave, superfícies brancas, bordas bege caramelo,
    destaques em tom café expresso e caramelo claro. */
 
@@ -146,6 +146,18 @@ a:hover {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Evita overflow de texto/ícones em containers flex e grid */
+.method-card,
+.recipe-card,
+.method-card > *,
+.recipe-card > *,
+.recipe-header,
+.recipe-header-line,
+.result-item,
+.meta-item {
+  min-width: 0;
 }
 
 /* ==================== Navbar (vidro fosco, sticky) ==================== */
@@ -362,12 +374,75 @@ a:hover {
 }
 
 .hero-cup {
-  width: 280px;
-  height: 280px;
+  width: clamp(260px, 28vw, 380px);
+  height: auto;
   max-width: 100%;
   display: block;
   filter: drop-shadow(0 16px 32px rgba(44, 30, 18, 0.09));
   animation: float 6s ease-in-out infinite;
+}
+
+@media (max-width: 600px) {
+  .hero-cup {
+    width: clamp(200px, 60vw, 280px);
+    height: auto;
+  }
+}
+
+/* Elementos da ilustração da xícara — contraste em modo claro e escuro */
+.cup-steam {
+  stroke: var(--coffee-dark);
+  opacity: 0.55;
+}
+
+[data-theme="dark"] .cup-steam {
+  stroke: var(--accent-hover);
+}
+
+.cup-saucer {
+  fill: var(--surface-2);
+  stroke: var(--border);
+}
+
+.cup-shadow {
+  fill: var(--text-muted);
+  opacity: 0.35;
+}
+
+.cup-handle {
+  stroke: var(--coffee-dark);
+}
+
+.cup-body {
+  fill: var(--coffee-dark);
+}
+
+.cup-rim {
+  fill: var(--surface-2);
+  stroke: var(--coffee-dark);
+}
+
+.cup-liquid {
+  fill: var(--coffee);
+}
+
+/* Animação suave apenas no vapor */
+@keyframes steamRise {
+  0% { opacity: 0.55; transform: translateY(0); }
+  50% { opacity: 0.35; transform: translateY(-4px); }
+  100% { opacity: 0.55; transform: translateY(0); }
+}
+
+.cup-steam {
+  animation: steamRise 4s ease-in-out infinite;
+}
+
+.cup-steam:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.cup-steam:nth-child(3) {
+  animation-delay: 2s;
 }
 
 @keyframes float {
@@ -430,6 +505,10 @@ a:hover {
 }
 
 /* Foco acessível: remove contorno quadrado padrão, usa borda/sombra suave */
+.method-card:focus {
+  outline: none;
+}
+
 .method-card:focus-visible {
   outline: none;
   border-color: var(--accent);
@@ -459,7 +538,6 @@ a:hover {
 
 /* Painel de detalhes (abaixo da grade, animado) */
 .method-detail {
-  display: none;
   position: relative;
   border-radius: var(--radius);
   border: 1px solid var(--border);
@@ -495,43 +573,96 @@ a:hover {
 }
 
 .detail-content {
-  padding: 32px 28px 28px;
+  padding: 24px 28px 28px;
 }
 
-.detail-content h3 {
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.detail-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-title-group h3 {
   font-family: var(--font-serif);
-  font-size: 2rem;
-  margin-bottom: 8px;
+  font-size: 1.75rem;
+  margin: 0;
   color: var(--text);
+}
+
+.close-detail-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.close-detail-pill:hover {
+  background: var(--coffee);
+  color: #fff;
+  border-color: var(--coffee);
 }
 
 .detail-meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 14px;
-  margin: 22px 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  align-items: stretch;
 }
 
 .meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 20px 14px;
+  min-height: 112px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 16px 12px;
-  text-align: center;
 }
 
-.meta-item strong {
-  display: block;
-  font-size: 1.35rem;
-  color: var(--coffee);
-  font-family: var(--font-serif);
-}
-
-.meta-item span {
-  font-size: 0.8rem;
+.meta-label {
+  font-size: 0.72rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.4px;
+  line-height: 1.2;
+}
+
+.meta-value {
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 700;
+  color: var(--coffee);
+  font-family: var(--font-serif);
+  line-height: 1.3;
+}
+
+/* Tablet e celular: 2 colunas */
+@media (max-width: 900px) {
+  .detail-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .detail-content p {
@@ -806,8 +937,33 @@ a:hover {
 
 .recipe-header {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recipe-header-line {
+  display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.recipe-header-line .recipe-icon-badge {
+  flex-shrink: 0;
+}
+
+.recipe-header-line .recipe-tag {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.recipe-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--text);
+  margin: 0;
+  min-width: 0;
 }
 
 .recipe-icon-badge {

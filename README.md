@@ -1,8 +1,8 @@
-# Cinnamon-Cafe 
+# Cinnamon Café 
 
 ## About
 
-Cinnamon-Cafe is a static website about specialty coffee. It offers a brewing guide, a ratio calculator, quick recipes, and a light/dark theme switcher. The site is built with plain HTML, CSS, and JavaScript, with no frameworks or build tools. ☕
+Cinnamon Café is a static website about specialty coffee. It offers a brewing guide, a ratio calculator, quick recipes, and a light/dark theme switcher. The site is built with plain HTML, CSS, and JavaScript, with no frameworks or build tools.
 
 ## Features
 
@@ -23,6 +23,11 @@ Cinnamon-Cafe is a static website about specialty coffee. It offers a brewing gu
 2. Open the `index.html` file in any modern web browser.
 
 No installation or build step is required.
+
+## Repository
+
+Clone the repository:
+https://github.com/Mary-Mrtns/Cinnamon-Cafe.git
 
 ## Author
 

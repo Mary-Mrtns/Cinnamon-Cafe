@@ -1,4 +1,4 @@
-/* Café & Concha — interatividade */
+/* Cinnamon Café — interatividade */
 
 // ---------------------------------------------------------------------------
 // Ícones da biblioteca Lucide (nomes válidos, sem SVGs desenhados à mão)
@@ -40,7 +40,7 @@ const METHODS = [
     icon: "snowflake",
     ratio: 8,
     grind: "Grossa",
-    temp: "Temperatura ambiente ou gelada",
+    temp: "Fria ou ambiente",
     time: "12–18 horas",
     tip: "Misture café moído e água fria, deixe na geladeira e coe com filtro de papel ou pano fino antes de servir.",
   },
@@ -106,7 +106,6 @@ const INTENSITY_MULTIPLIER = {
 const methodGrid = document.getElementById("methodGrid");
 const detailPanel = document.getElementById("methodDetail");
 const detailContent = document.getElementById("detailContent");
-const closeDetail = document.getElementById("closeDetail");
 
 let activeMethodId = null;
 
@@ -135,7 +134,9 @@ function renderMethods() {
     });
     methodGrid.appendChild(card);
   });
-  lucide.createIcons();
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
 }
 
 function setActiveCard(id) {
@@ -149,17 +150,32 @@ function openDetail(method) {
   setActiveCard(method.id);
 
   detailContent.innerHTML = `
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
-      <div class="icon-badge">
-        <svg data-lucide="${method.icon}" aria-hidden="true"></svg>
+    <div class="detail-header">
+      <div class="detail-title-group" style="display:flex;align-items:center;gap:12px;">
+        <div class="icon-badge">
+          <svg data-lucide="${method.icon}" aria-hidden="true"></svg>
+        </div>
+        <h3 style="margin:0;">${method.name}</h3>
       </div>
-      <h3>${method.name}</h3>
+      <button class="close-detail-pill" id="closeDetailPill" type="button" aria-label="Fechar detalhes do método">Fechar</button>
     </div>
     <div class="detail-meta">
-      <div class="meta-item"><strong>1:${method.ratio}</strong><span>proporção</span></div>
-      <div class="meta-item"><strong>${method.grind}</strong><span>moagem</span></div>
-      <div class="meta-item"><strong>${method.temp}</strong><span>temperatura</span></div>
-      <div class="meta-item"><strong>${method.time}</strong><span>tempo</span></div>
+      <div class="meta-item">
+        <span class="meta-label">Proporção</span>
+        <span class="meta-value">1:${method.ratio}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Moagem</span>
+        <span class="meta-value">${method.grind}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Temperatura</span>
+        <span class="meta-value">${method.temp}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tempo</span>
+        <span class="meta-value">${method.time}</span>
+      </div>
     </div>
     <p>${method.tip}</p>
     <button class="btn-use-calc" id="btnUseCalc" type="button">Usar na calculadora →</button>
@@ -167,7 +183,9 @@ function openDetail(method) {
 
   detailPanel.hidden = false;
   detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  lucide.createIcons();
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
 
   document.getElementById("btnUseCalc").addEventListener("click", () => {
     useInCalculator(method.id);
@@ -193,9 +211,8 @@ function useInCalculator(methodId) {
   closeDetailPanel();
 }
 
-closeDetail.addEventListener("click", closeDetailPanel);
 detailPanel.addEventListener("click", (e) => {
-  if (e.target === detailPanel) closeDetailPanel();
+  if (e.target === detailPanel || e.target.closest(".close-detail-pill")) closeDetailPanel();
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !detailPanel.hidden) closeDetailPanel();
@@ -297,11 +314,13 @@ function renderRecipes() {
     card.innerHTML = `
       <div class="recipe-body">
         <div class="recipe-header">
-          <div class="recipe-icon-badge">
-            <svg data-lucide="${recipe.icon}" aria-hidden="true"></svg>
+          <div class="recipe-header-line">
+            <div class="recipe-icon-badge">
+              <svg data-lucide="${recipe.icon}" aria-hidden="true"></svg>
+            </div>
+            <span class="recipe-tag">${recipe.tag}</span>
           </div>
           <h3 style="margin:0;">${recipe.name}</h3>
-          <span class="recipe-tag">${recipe.tag}</span>
         </div>
         <p>${recipe.desc}</p>
         <hr class="recipe-divider">
@@ -344,7 +363,9 @@ function renderRecipes() {
     }
     updateProgress(checkboxes, progressEl, progressFill, noteEl);
 
-    lucide.createIcons();
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
 
     toggle.addEventListener("click", () => {
       const open = stepsEl.classList.toggle("open");
@@ -413,5 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderMethods();
   renderRecipes();
   calculate();
-  lucide.createIcons();
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
 });
